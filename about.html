@@ -1,0 +1,823 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>Nordform – Furniture Rentals</title>
+  <link
+    href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700&family=Inter:wght@300;400;500;600&display=swap"
+    rel="stylesheet">
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+    body {
+      width: 100%;
+      overflow-x: hidden;
+    }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      color: #222;
+      line-height: 1.6;
+      background: #ffffff;
+    }
+
+    h1,
+    h2,
+    h3 {
+      font-family: 'Playfair Display', serif;
+    }
+
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+    }
+
+    section {
+      width: 100%;
+      padding: 0 5%;
+    }
+
+    /* Hero */
+    #hero {
+      min-height: 100vh;
+      background: linear-gradient(135deg, #e74c3c 0%, #c0392b 100%);
+      color: white;
+      display: flex;
+      align-items: center;
+    }
+
+    .heroGridA {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      max-width: 1400px;
+      width: 100%;
+      margin: 0 auto;
+      gap: 60px;
+      align-items: center;
+    }
+
+    .heroTextA h1 {
+      font-size: 96px;
+      line-height: 0.95;
+      font-weight: 400;
+      letter-spacing: -4px;
+    }
+
+    .heroDescA {
+      font-size: 20px;
+      opacity: 0.95;
+      max-width: 520px;
+      line-height: 1.6;
+      margin-top: 10px;
+    }
+
+    .heroBtnA {
+      margin-top: 10px;
+      background: white;
+      color: #c0392b;
+      padding: 18px 44px;
+      font-size: 18px;
+      font-weight: 600;
+      border-radius: 10px;
+      display: inline-block;
+      text-decoration: none;
+      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.25);
+      transition: all 0.3s ease;
+    }
+
+    .heroBtnA:hover {
+      transform: translateY(-5px);
+      box-shadow: 0 15px 40px rgba(0, 0, 0, 0.35);
+     background-color: #c0392b;
+      color: #f8f8f8;
+    }
+
+    .heroImgA img {
+      width: 100%;
+     margin-top: 150px;
+      object-fit: cover;
+      border-radius: 16px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+    }
+
+    /* About */
+    #about {
+      min-height: 60vh;
+      background: #fdfcfc;
+      display: flex;
+      align-items: center;
+    }
+
+    .aboutGridA {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 80px;
+      max-width: 1300px;
+      width: 100%;
+      margin: 0 auto;
+      align-items: center;
+    }
+
+    .aboutGridA h2 {
+      font-size: 52px;
+      line-height: 1.2;
+      color: #c0392b;
+    }
+
+    .aboutGridA p {
+      font-size: 17px;
+      color: #444;
+      margin-bottom: 20px;
+    }
+
+    /* Why Choose Us */
+    .whyChooseA {
+      padding: 40px 10px;
+      background: #ffffff;
+    }
+
+    .containerA {
+      max-width: 1300px;
+      margin: 0 auto;
+      padding: 0 20px;
+      width: 100%;
+    }
+
+    .whyGridA {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .whyImagesA {
+      position: relative;
+      height: 620px;
+    }
+
+    .floatImgA {
+      position: absolute;
+      border-radius: 28px;
+      overflow: hidden;
+      box-shadow: 0 30px 60px rgba(0, 0, 0, 0.2);
+      transition: all 0.7s ease;
+    }
+
+    .floatImgA img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    .floatImgA:hover {
+      transform: translateY(-25px) scale(1.04);
+      box-shadow: 0 50px 90px rgba(0, 0, 0, 0.3);
+      z-index: 10;
+    }
+
+    .floatImgA:hover img {
+      transform: scale(1.1);
+    }
+
+    .imgA1 {
+      top: 50px;
+      left: 20px;
+      width: 360px;
+      height: 460px;
+      transform: rotate(-8deg);
+    }
+
+    .imgA2 {
+      bottom: 40px;
+      right: 0;
+      width: 340px;
+      height: 420px;
+      transform: rotate(10deg);
+    }
+
+    .whyTextA {
+      max-width: 600px;
+      margin-left: auto;
+    }
+
+    .titleA {
+      font-size: 46px;
+      font-weight: 700;
+      color: #1a1a1a;
+      margin-bottom: 20px;
+      line-height: 1.2;
+    }
+
+    .redA {
+      color: #e74c3c;
+    }
+
+    .descA {
+      font-size: 18px;
+      color: #555;
+      margin-bottom: 40px;
+      line-height: 1.7;
+    }
+
+    .featuresA {
+      display: flex;
+      flex-direction: column;
+      gap: 28px;
+    }
+
+    .featureA {
+      display: flex;
+      align-items: flex-start;
+      gap: 24px;
+    }
+
+    .iconCircleA {
+      width: 64px;
+      height: 64px;
+      background: #fff;
+      border-radius: 18px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      box-shadow: 0 15px 35px rgba(231, 76, 60, 0.18);
+      flex-shrink: 0;
+    }
+
+    .featureA h4 {
+      font-size: 20px;
+      color: #222;
+      margin-bottom: 8px;
+    }
+
+    .featureA p {
+      font-size: 16px;
+      color: #666;
+    }
+
+    /* Interior Section */
+    .interiorA {
+      padding: 40px 10px;
+      background: #fff;
+    }
+
+    .interiorGridA {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 70px;
+      align-items: center;
+    }
+
+    .interiorTxtA h2 {
+      font-size: 44px;
+      margin-bottom: 24px;
+      color: #1a1a1a;
+      line-height: 1.2;
+    }
+
+    .interiorTxtA p {
+      color: #666;
+      margin-bottom: 32px;
+      font-size: 17px;
+    }
+
+    .interiorTxtA ul {
+      list-style: none;
+      margin-bottom: 40px;
+      font-size: 16px;
+    }
+
+    .interiorTxtA li {
+      margin-bottom: 14px;
+      color: #555;
+      position: relative;
+      padding-left: 28px;
+      font-size: 14px;
+    }
+
+    .interiorTxtA li::before {
+      content: "•";
+      color: #e74c3c;
+      position: absolute;
+      left: 0;
+      top: 4px;
+      font-size: 14px;
+    }
+
+    .exploreBtnA {
+      background: #000;
+      color: white;
+      padding: 16px 40px;
+      border-radius: 10px;
+      font-weight: 600;
+      font-size: 16px;
+      display: inline-block;
+      transition: all 0.3s;
+      text-decoration:none;
+    }
+
+    .exploreBtnA:hover {
+      background: #e74c3c;
+      transform: translateY(-4px);
+    }
+
+    .interiorImagesA {
+      position: relative;
+      height: 580px;
+    }
+
+    .floatIA {
+      position: absolute;
+      border-radius: 20px;
+      box-shadow: 0 25px 50px rgba(0, 0, 0, 0.15);
+      transition: all 0.5s ease;
+    }
+
+    .floatIA:hover {
+      transform: translateY(-15px);
+      box-shadow: 0 40px 80px rgba(0, 0, 0, 0.22);
+      z-index: 5;
+    }
+
+    .i1A {
+      top: 0;
+      right: 30px;
+      width: 380px;
+      height: 460px;
+    }
+
+    .i2A {
+      bottom: 40px;
+      left: 20px;
+      width: 340px;
+      height: 420px;
+      z-index: 2;
+    }
+
+    .i3A {
+      top: 100px;
+      left: -40px;
+      width: 260px;
+      height: 340px;
+    }
+
+    /* Perspectives */
+    #perspectives {
+      padding: 40px 5% 40px;
+    }
+
+    .cardsWrapperA {
+      max-width: 1300px;
+      margin: 0 auto;
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 36px;
+    }
+
+    .cardA {
+      background: white;
+      border-radius: 20px;
+      overflow: hidden;
+      box-shadow: 0 12px 40px rgba(231, 76, 60, 0.12);
+      transition: transform 0.4s ease;
+      text-align: center;
+      padding-bottom: 30px;
+    }
+
+    .cardA:hover {
+      transform: translateY(-12px);
+    }
+
+    .cardImgA {
+      width: 100%;
+      height: 260px;
+      object-fit: cover;
+    }
+
+    .cardContentA {
+      padding: 28px;
+    }
+
+    .cardA h3 {
+      font-family: 'Playfair Display', serif;
+      font-size: 22px;
+      color: #e74c3c;
+      margin-bottom: 18px;
+    }
+
+    .cardA p {
+      font-size: 15.5px;
+      line-height: 1.7;
+      color: #555;
+      margin-bottom: 22px;
+    }
+
+    .btnA {
+      border: none;
+      background: #e74c3c;
+      color: white;
+      padding: 14px 32px;
+      border-radius: 10px;
+      cursor: pointer;
+      font-size: 15px;
+      font-weight: 500;
+      transition: 0.3s ease;
+    }
+
+    .btnA:hover {
+      background: #c0392b;
+    }
+
+    /* FINAL CTA SECTION */
+    .finalCtaA {
+      height: 20vh;
+      min-height: 220px;
+      background: linear-gradient(rgba(235, 231, 231, 0.578), rgba(184, 179, 179, 0.595)),
+        url('https://images.unsplash.com/photo-1615529182904-14819c35db37?w=2000') center/cover no-repeat;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 20px 5%;
+      color: rgb(0, 0, 0);
+    }
+
+    .finalCtaContentA {
+      max-width: 900px;
+      margin: 0 auto;
+    }
+
+    .finalCtaTextA {
+      font-size: clamp(18px, 3vw, 24px);
+      font-weight: 700;
+      line-height: 1.5;
+      margin: 0 auto 28px;
+      max-width: 720px;
+      color: rgb(0, 0, 0);
+      text-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    }
+
+    .finalCtaBtnsA {
+      display: flex;
+      gap: 24px;
+      justify-content: center;
+      flex-wrap: wrap;
+    }
+
+    .ctaPrimaryA {
+      background: white;
+      color: #000000;
+      padding: 15px 42px;
+      font-size: 17px;
+      font-weight: 600;
+      border-radius: 10px;
+      text-decoration: none;
+      box-shadow: 0 12px 35px rgba(0, 0, 0, 0.4);
+      transition: all 0.3s ease;
+    }
+
+    .ctaPrimaryA:hover {
+      transform: translateY(-6px);
+      box-shadow: 0 20px 45px rgba(0, 0, 0, 0.5);
+    }
+
+    .ctaOutlineA {
+      background: transparent;
+      color: white;
+      padding: 15px 42px;
+      font-size: 17px;
+      font-weight: 600;
+      border: 2.5px solid white;
+      border-radius: 10px;
+      text-decoration: none;
+      transition: all 0.3s ease;
+    }
+
+    .ctaOutlineA:hover {
+      background: white;
+      color: #000000;
+      transform: translateY(-6px);
+    }
+    /* --------------------------- */
+/* PERFECT RESPONSIVENESS FIX  */
+/* --------------------------- */
+
+/* GENERAL MOBILE FIX */
+@media (max-width: 1024px) {
+  .heroGridA,
+  .aboutGridA,
+  .whyGridA,
+  .interiorGridA {
+    grid-template-columns: 1fr !important;
+    text-align: center;
+  }
+
+  .heroImgA img {
+    height: 60vh !important;
+    margin-top: -30px;
+  }
+
+  .heroTextA h1 {
+    font-size: 60px !important;
+    margin-top: 120px;
+  }
+
+  .heroDescA {
+    margin: 0 auto;
+  }
+
+  .aboutGridA h2 {
+    text-align: center;
+  }
+
+  .whyTextA,
+  .interiorTxtA {
+    margin: 0 auto !important;
+    text-align: center !important;
+  }
+
+  .featuresA {
+    align-items: center;
+  }
+
+  .featureA {
+    flex-direction: column !important;
+    text-align: center !important;
+  }
+
+  .iconCircleA {
+    margin: 0 auto;
+  }
+}
+
+/* FLOATING IMAGES RESPONSIVE */
+@media (max-width: 900px) {
+  .whyImagesA,
+  .interiorImagesA {
+    height: auto !important;
+    position: relative;
+  }
+
+  .floatImgA,
+  .floatIA {
+    position: relative;
+    width: 100% !important;
+    height: auto !important;
+    transform: none !important;
+    margin-bottom: 20px;
+  }
+
+  .imgA1,
+  .imgA2,
+  .i1A,
+  .i2A,
+  .i3A {
+    left: 0 !important;
+    right: 0 !important;
+    top: 0 !important;
+    bottom: 0 !important;
+  }
+}
+
+/* CARD SECTION RESPONSIVE */
+@media (max-width: 900px) {
+  .cardsWrapperA {
+    grid-template-columns: 1fr !important;
+    gap: 30px !important;
+  }
+
+  .cardA {
+    margin: 0 auto !important;
+    width: 90% !important;
+  }
+}
+
+/* CTA RESPONSIVENESS */
+@media (max-width: 650px) {
+  .finalCtaTextA {
+    font-size: 18px !important;
+  }
+
+  .ctaPrimaryA,
+  .ctaOutlineA {
+    padding: 12px 30px !important;
+    font-size: 15px !important;
+  }
+}
+
+/* EXTRA SMALL DEVICES */
+/* FIX: Reduce spacing for last section on mobile */
+@media (max-width: 500px) {
+  .finalCtaA {
+    padding: 10px 5% ;
+    height: auto ;
+    min-height: 150px ;
+  }
+
+  .finalCtaTextA {
+    margin-bottom: 16px ;
+    line-height: 1.3 ;
+  }
+
+  .finalCtaBtnsA {
+    gap: 12px ;
+  }
+}
+
+
+
+  </style>
+</head>
+
+<body>
+ <div include-html="nav.html"></div>
+  <!-- Hero -->
+  <section id="hero">
+    <div class="heroGridA">
+      <div class="heroTextA">
+        <h1>FURNITURE RENTALS</h1>
+        <p class="heroDescA">
+          Premium furniture rentals tailored for modern living — comfort, style, and flexibility delivered to your
+          doorstep.
+        </p>
+        <a href="shop.html" class="heroBtnA">Explore Products</a>
+      </div>
+      <div class="heroImgA">
+        <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=1400" alt="Furniture Interior">
+      </div>
+    </div>
+  </section>
+
+  <!-- About -->
+  <section id="about">
+    <div class="aboutGridA">
+      <div>
+        <h2>A Brand Born from<br>Passion for Design</h2>
+      </div>
+      <div>
+        <p>DAYWISE has built a reputation for reliability and quality in Hyderabad. Our furniture rental service caters
+          to students, working professionals, and families transitioning to Hyderabad.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- Why Choose Us -->
+  <section class="whyChooseA">
+    <div class="containerA">
+      <div class="whyGridA">
+        <div class="whyImagesA">
+          <div class="floatImgA imgA1">
+            <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800&fit=crop"
+              alt="Modern interior">
+          </div>
+          <div class="floatImgA imgA2">
+            <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=800&fit=crop" alt="Cozy living">
+          </div>
+        </div>
+        <div class="whyTextA">
+          <h2 class="titleA">Why Choose <span class="redA">Homie Rental Furniture</span></h2>
+          <p class="descA">
+            We believe beautiful furniture should be accessible to everyone. Premium craftsmanship, fair prices,
+            lightning-fast delivery, and unmatched customer care — all under one roof.
+          </p>
+
+          <div class="featuresA">
+            <div class="featureA">
+              <div class="iconCircleA"><img src="https://img.icons8.com/ios-filled/50/e74c3c/truck.png" alt="Delivery">
+              </div>
+              <div>
+                <h4>24-hour delivery guarantee across Hyderabad</h4>
+                <p>We offer a 24-hour delivery guarantee across Hyderabad, so you get your furniture quickly and without
+                  delay.</p>
+              </div>
+            </div>
+
+            <div class="featureA">
+              <div class="iconCircleA"><img src="https://img.icons8.com/ios-filled/50/e74c3c/headphones.png"
+                  alt="Support"></div>
+              <div>
+                <h4>One-day setup and installation</h4>
+                <p>Our team provides one-day setup and installation,so everything is ready to use without any effort.
+                </p>
+              </div>
+            </div>
+
+            <div class="featureA">
+              <div class="iconCircleA"><img src="https://img.icons8.com/ios-filled/50/e74c3c/restart.png" alt="Returns">
+              </div>
+              <div>
+                <h4>Flexible monthly rental plans</h4>
+                <p>Yes! We offer flexible monthly rental plans, giving you the freedom to rent, swap, or upgrade as your
+                  needs change.</p>
+              </div>
+            </div>
+
+            <div class="featureA">
+              <div class="iconCircleA"><img src="https://img.icons8.com/ios-filled/50/e74c3c/shield.png" alt="Warranty">
+              </div>
+              <div>
+                <h4>Premium quality at affordable prices</h4>
+                <p>Absolutely. We provide premium-quality furniture at affordable prices, ensuring comfort, style, and
+                  long-lasting value.</p>
+              </div>
+            </div>
+
+          </div>
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- Interior Section -->
+  <section class="interiorA">
+    <div class="containerA">
+      <div class="interiorGridA">
+        <div class="interiorTxtA">
+          <h2 style="color:rgb(223, 2, 2);">We Help You Make Modern<br>Interior Design</h2>
+          <p>From minimalist Scandinavian to warm contemporary — our curated collection helps you create spaces that
+            feel truly yours. Quality materials, timeless design, and comfort in every detail.</p>
+          <ul>
+            <li>Affordable starter packages for those moving to Hyderabad for education.</li>
+            <li>Flexible rental solutions for employees relocating to Hyderabad's tech hubs</li>
+            <li>Complete home solutions for families in transition or temporary accommodation</li>
+            <li>Bulk furniture rentals for property owners looking t o furnish multiple rooms</li>
+          </ul>
+          <a href="shop.html" class="exploreBtnA">Explore Collection</a>
+        </div>
+
+        <div class="interiorImagesA">
+          <img src="https://images.unsplash.com/photo-1615529182904-14819c35db37?w=800" alt="Interior 1"
+            class="floatIA i1A">
+          <img src="https://images.unsplash.com/photo-1586023492125-27b2c045efd7?w=700" alt="Interior 2"
+            class="floatIA i2A">
+          <img src="https://images.unsplash.com/photo-1598300042247-d088f8ab3a91?w=600" alt="Interior 3"
+            class="floatIA i3A">
+        </div>
+
+      </div>
+    </div>
+  </section>
+
+  <!-- PERSPECTIVES -->
+  <section id="perspectives">
+    <div class="cardsWrapperA">
+
+      <!-- Card 1 -->
+      <div class="cardA">
+        <h3>Student Starter Pack</h3>
+        <img src="https://images.woodenstreet.de/image/cache/data/study-table/sedona-study-table/walnut-finish/1-750x650.jpg" class="cardImgA">
+        <div class="cardContentA">
+          <p>Perfect for single students & bachelors: Bed with mattress, study table, ergonomic chair, and wardrobe. Starts from ₹2,500/month.</p>
+          <a href="shop.html#combos"><button class="btnA">View Package</button></a>
+        </div>
+      </div>
+
+      <!-- Card 2 -->
+      <div class="cardA">
+        <h3>1BHK • 2BHK • 3BHK Packs</h3>
+        <img src="https://torqueindia.co/cdn/shop/products/torque-india-silvester-u-shape-9-seater-fabric-sofa-set-with-4-puffy-746972.jpg?v=1709803557&width=1946" class="cardImgA">
+        <div class="cardContentA">
+          <p>From young professionals to large families complete home setups with beds, dining, sofa sets, wardrobes & more. Starting from ₹5,500/month.</p>
+          <a href="shop.html#combos"><button class="btnA">Explore Packs</button></a>
+        </div>
+      </div>
+
+      <!-- Card 3 -->
+      <div class="cardA">
+        <h3>Individual Items</h3>
+        <img src="https://i.pinimg.com/originals/f0/87/8c/f0878ccde6ba2e08f8f00c6c93a6e79b.jpg" class="cardImgA">
+        <div class="cardContentA">
+          <p>Rent single items like beds, wardrobes, study tables, sofas & more. Pricing varies based on items & package selection.</p>
+          <a href="shop.html#Living"><button class="btnA">Browse Items</button></a>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- FINAL CTA -->
+  <section class="finalCtaA">
+    <div class="finalCtaContentA">
+      <p class="finalCtaTextA">
+        <bold> Premium furniture rentals — designed for modern living — delivered & installed free, anytime, anywhere.
+        </bold>
+      </p>
+
+      <div class="finalCtaBtnsA">
+        <a href="shop.html" class="ctaPrimaryA">Explore More</a>
+        <a href="contact.html" class="ctaOutlineA">Contact Us</a>
+      </div>
+
+    </div>
+  </section>
+   <div include-html="footer.html"></div>
+   <script src="script.js"></script>
+
+</body>
+</html>

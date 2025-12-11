@@ -1,0 +1,449 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Navbar</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #d6001c;
+            --dark: #222;
+            --white: #fff;
+            --nav-bg: rgba(255, 255, 255, 0.55);
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        nav {
+            width: 92%;
+            padding: 14px 30px;
+            margin: auto;
+            background: var(--nav-bg);
+            backdrop-filter: blur(12px);
+            border-radius: 16px;
+            border: 1px solid rgba(214, 0, 28, 0.25);
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.12);
+
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+
+            position: fixed;
+            top: 20px;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 9999;
+        }
+
+        .logo img {
+            width: 130px;
+        }
+
+        .center-menu {
+            display: flex;
+            gap: 38px;
+            position: absolute;
+            left: 50%;
+            transform: translateX(-50%);
+            align-items: center;
+        }
+
+        .center-menu a,
+        .menu-shop {
+            text-decoration: none;
+            font-size: 16px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            color: var(--dark);
+            transition: .3s;
+            cursor: pointer;
+        }
+
+        .center-menu a:hover,
+        .center-menu a.active,
+        .menu-shop:hover {
+            background: var(--red);
+            color: var(--white);
+        }
+
+        .menu-shop {
+            font-size: 16px;
+            font-weight: 500;
+            padding: 7px 14px;
+            border-radius: 8px;
+            color: var(--dark);
+            transition: .3s;
+
+            /* FINAL FIXES */
+            cursor: default !important;
+            user-select: none !important;
+            pointer-events: auto;
+
+            -webkit-user-select: none !important;
+            -moz-user-select: none !important;
+            -ms-user-select: none !important;
+        }
+
+        .menu-shop * {
+            pointer-events: none;
+        }
+
+
+        .menu-shop:focus,
+        .menu-shop:active {
+            outline: none !important;
+            background: none !important;
+            color: inherit !important;
+        }
+
+        .phone {
+            padding: 7px 12px;
+            border: 2px solid var(--red);
+            border-radius: 8px;
+            color: var(--red);
+            font-weight: 600;
+            font-size: 15px;
+        }
+
+        .phone:hover {
+            background: var(--red);
+            color: var(--white);
+            text-decoration: none;
+        }
+
+        .menu-btn {
+            display: none;
+            font-size: 32px;
+            cursor: pointer;
+        }
+
+        .dropdown-wrapper {
+            position: relative;
+        }
+
+        /* MEGA MENU */
+        .mega-menu {
+            width: 650px;
+            background: #fff;
+            border-radius: 18px;
+            padding: 35px 40px;
+
+            position: absolute;
+            top: 48px;
+            left: 0;
+
+            box-shadow: 0 8px 35px rgba(0, 0, 0, 0.15);
+
+            opacity: 0;
+            transform: translateY(10px);
+
+            /* FIXED — menu becomes NON-EXISTENT */
+            visibility: hidden;
+            pointer-events: none;
+
+            transition: opacity .25s ease, transform .25s ease;
+            z-index: 999;
+
+            display: flex;
+            gap: 40px;
+        }
+
+        .mega-menu.show {
+            opacity: 1;
+            transform: translateY(0);
+
+            /* visible & hoverable only when open */
+            visibility: visible;
+            pointer-events: auto;
+        }
+
+
+        .mega-left {
+            width: 35%;
+        }
+
+        .mega-left h2 {
+            font-size: 34px;
+            line-height: 1.2;
+            margin-bottom: 12px;
+            font-weight: 600;
+        }
+
+        .mega-left p {
+            font-size: 14px;
+            color: #666;
+            margin-bottom: 6px;
+        }
+
+        .mega-grid {
+            width: 65%;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 25px 20px;
+        }
+
+        .mega-item {
+            text-align: center;
+            cursor: pointer;
+        }
+
+        .mega-item img {
+            width: 70px;
+            height: 70px;
+            border-radius: 12px;
+            background: #f7f7f7;
+            object-fit: contain;
+            margin-bottom: 8px;
+            padding: 10px;
+            transition: .25s;
+        }
+
+        .mega-item:hover img {
+            transform: scale(1.08);
+        }
+
+        /* MOBILE MENU */
+        .mobile-menu {
+            display: none;
+            flex-direction: column;
+            width: 92%;
+            margin: auto;
+            background: #fff;
+            border-radius: 0 0 18px 18px;
+            padding: 20px 0;
+            gap: 12px;
+            text-align: center;
+            box-shadow: 0 4px 28px rgba(0, 0, 0, 0.12);
+            position: fixed;
+            left: 50%;
+            transform: translateX(-50%);
+            top: 90px;
+            z-index: 9998;
+        }
+
+        .mobile-menu a {
+            font-size: 18px;
+            padding: 12px 0;
+            text-decoration: none;
+            color: var(--dark);
+        }
+
+        @media(max-width:950px) {
+
+            .center-menu,
+            .phone {
+                display: none;
+            }
+
+            .menu-btn {
+                display: block;
+            }
+
+            nav {
+                padding: 12px 20px;
+            }
+        }
+
+        @media(max-width:500px) {
+            .logo img {
+                width: 105px;
+            }
+        }
+
+        .center-menu a.active,
+        .menu-shop.active {
+            background: var(--red);
+            color: var(--white);
+        }
+
+
+        #combos,
+        #Bedroom,
+        #Living,
+        #dining,
+        #office {
+            scroll-margin-top: 120px;
+            /* Perfect offset */
+        }
+    </style>
+</head>
+
+<body>
+
+    <nav>
+        <div class="logo">
+            <a href="index.html"><img src="img/logo.png" alt="logo"></a>
+        </div>
+
+        <div class="center-menu">
+
+            <a href="index.html">Home</a>
+            <a href="about.html">About</a>
+
+            <!-- SHOP DROPDOWN -->
+            <div class="dropdown-wrapper">
+                <span class="menu-shop" id="shopBtnDesktop">
+                    Shop <i class="bi bi-chevron-down"></i>
+                </span>
+
+                <div class="mega-menu" id="megaMenuDesktop">
+
+                    <div class="mega-left">
+                        <h2>Rent <br> Furniture</h2>
+                        <p>Select 1–12 month rental plans.</p>
+                        <p>Choose from 2000+ premium products.</p>
+
+                    </div>
+
+                    <div class="mega-grid">
+                        <a href="shop.html#combos" class="mega-item">
+                            <img
+                                src="https://cityfurnish.com/_next/image?url=https%3A%2F%2Fmedia.cityfurnish.com%2Fimages%2Fproduct%2Fthumb%2FComplete%20Bedroom%20Combo%20Alexa%20Queen%20Set-1755087050.webp&w=3840&q=75">
+                            <p>Combo's</p>
+                        </a>
+
+                        <a href="shop.html#Bedroom " class="mega-item">
+                            <img src="https://blog.society6.com/app/uploads/2023/12/bedroomessentials10-1.jpg">
+                            <p>Bedroom Essentials</p>
+                        </a>
+
+                        <a href="shop.html#Living" class="mega-item">
+                            <img src="https://brabbu.com/blog/wp-content/uploads/2017/06/capa.jpg">
+                            <p>Living Essentials</p>
+                        </a>
+
+                        <a href="shop.html#dining" class="mega-item">
+                            <img
+                                src="https://therealist.io/wp-content/uploads/2023/06/Airbnb-Checklist-Dining-Room-Essentials-Your-Guests-Will-Love.jpeg">
+                            <p>Dining Essentials</p>
+                        </a>
+
+                        <a href="shop.html#office" class="mega-item">
+                            <img
+                                src="https://www.businesswomenin.org/wp-content/uploads/2022/02/AdobeStock_296769977-1080x675.jpeg">
+                            <p>Office Essentials</p>
+                        </a>
+
+
+                    </div>
+
+                </div>
+            </div>
+
+            <a href="contact.html">Contact Us</a>
+        </div>
+
+        <a href="tel:+916302228158" style="text-decoration:none">
+            <span class="phone"><i class="bi bi-telephone"></i> +91 98765 43210</span>
+        </a>
+
+        <i class="bi bi-list menu-btn" id="menuBtn"></i>
+    </nav>
+
+    <div class="mobile-menu" id="mobileMenu">
+        <a href="index.html">Home</a>
+        <a href="about.html">About</a>
+        <a href="shop.html">Shop</a>
+        <a href="contact.html">Contact Us</a>
+    </div>
+
+    <script>
+        // ---------------------------------
+        // 🔥 FIX: Remove Hidden Click Forever
+        // ---------------------------------
+
+        const shopBtnDesktop = document.getElementById("shopBtnDesktop");
+        const megaMenuDesktop = document.getElementById("megaMenuDesktop");
+
+        // Prevent click, focus, redirect, bubbling
+        shopBtnDesktop.addEventListener("click", (e) => {
+            e.preventDefault();
+            e.stopPropagation();
+            e.stopImmediatePropagation();
+            return false;
+        });
+
+        shopBtnDesktop.addEventListener("mousedown", (e) => e.preventDefault());
+        shopBtnDesktop.addEventListener("focus", (e) => {
+            e.preventDefault();
+            shopBtnDesktop.blur();
+        });
+
+        // HOVER OPEN
+        let timer;
+
+        shopBtnDesktop.addEventListener("mouseenter", () => {
+            clearTimeout(timer);
+            megaMenuDesktop.classList.add("show");
+        });
+
+        // HOVER CLOSE
+        megaMenuDesktop.addEventListener("mouseleave", () => {
+            timer = setTimeout(() => megaMenuDesktop.classList.remove("show"), 150);
+        });
+
+        shopBtnDesktop.addEventListener("mouseleave", () => {
+            timer = setTimeout(() => {
+                if (!megaMenuDesktop.matches(":hover")) {
+                    megaMenuDesktop.classList.remove("show");
+                }
+            }, 150);
+        });
+
+        // MOBILE MENU
+        const menuBtn = document.getElementById("menuBtn");
+        const mobileMenu = document.getElementById("mobileMenu");
+
+        menuBtn.onclick = () => {
+            const open = mobileMenu.style.display === "flex";
+            mobileMenu.style.display = open ? "none" : "flex";
+            menuBtn.classList.toggle("bi-list", open);
+            menuBtn.classList.toggle("bi-x", !open);
+        };
+    </script>
+    <script>
+        // FULLY BLOCK ALL CLICK / FOCUS / SELECT EVENTS
+        ["click", "mousedown", "mouseup", "focus", "dblclick", "touchstart"].forEach(evt => {
+            shopBtnDesktop.addEventListener(evt, e => {
+                e.preventDefault();
+                e.stopPropagation();
+            });
+        });
+
+    </script>
+    <script>
+        // =============== ACTIVE MENU HIGHLIGHT ===============
+        const currentPage = window.location.pathname.split("/").pop().toLowerCase();
+
+        // All nav links
+        const navLinks = document.querySelectorAll(".center-menu a");
+
+        navLinks.forEach(link => {
+            const linkPage = link.getAttribute("href").toLowerCase();
+
+            if (currentPage === linkPage) {
+                link.classList.add("active");
+            }
+        });
+
+        // SPECIAL CASE: SHOP DROPDOWN
+        if (currentPage === "shop.html") {
+            document.getElementById("shopBtnDesktop").classList.add("active");
+        }
+    </script>
+
+
+</body>
+
+</html>

@@ -1,0 +1,299 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HOMIE Rentals – Premium Furniture Rentals</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        :root {
+            --rentRed: #d6001c;
+            --rentDark: #111;
+            --rentText: #555;
+            --rentLight: #f7f7f7;
+            --rentBorder: #e4e4e4;
+            --rentGreen: #0a8754;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: var(--rentLight);
+            color: var(--rentDark);
+            padding-top: 100px;
+        }
+
+        /* HERO SECTION */
+        .homeHero {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 60px;
+            padding: 50px 0;
+        }
+
+        .heroText h1 {
+            font-size: 42px;
+            font-weight: 700;
+            margin-bottom: 15px;
+        }
+
+        .heroText p {
+            font-size: 16px;
+            color: var(--rentText);
+            max-width: 420px;
+            margin-bottom: 25px;
+        }
+
+        .heroActions {
+            display: flex;
+            gap: 12px;
+        }
+
+        .rentBtnPrimary {
+            background: var(--rentRed);
+            color: white;
+            padding: 12px 26px;
+            font-weight: 600;
+            border-radius: 8px;
+            cursor: pointer;
+            border: none;
+        }
+
+        .rentBtnCall {
+            background: white;
+            color: var(--rentRed);
+            padding: 12px 20px;
+            border-radius: 8px;
+            border: 1px solid var(--rentRed);
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .heroVisual {
+            position: relative;
+        }
+
+        .heroVisual img {
+            width: 380px;
+            border-radius: 20px;
+        }
+
+        .rentBadge {
+            position: absolute;
+            top: -15px;
+            left: -5px;
+            background: var(--rentGreen);
+            color: white;
+            padding: 8px 18px;
+            border-radius: 25px;
+            font-size: 14px;
+            font-weight: 600;
+        }
+
+        /* SECTION TITLE */
+        .rentalTitleBox {
+            text-align: center;
+            margin: 40px 0 20px;
+        }
+
+        .rentalTitleBox h2 {
+            font-size: 28px;
+            font-weight: 700;
+        }
+
+        .rentalTitleBox p {
+            font-size: 15px;
+            margin-top: 8px;
+            color: var(--rentText);
+        }
+
+        .rentalDivider {
+            width: 50px;
+            height: 4px;
+            background: var(--rentRed);
+            border-radius: 20px;
+            margin: 12px auto;
+        }
+
+        /* PRODUCT GRID */
+        .rentalGrid {
+            width: 90%;
+            max-width: 1300px;
+            margin: auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 22px;
+        }
+
+        .rentalCard {
+            background: white;
+            padding: 15px;
+            border-radius: 18px;
+            border: 1px solid var(--rentBorder);
+            transition: .3s ease;
+            position: relative;
+        }
+
+        .rentalCard:hover {
+            transform: translateY(-7px);
+            border-color: var(--rentRed);
+            box-shadow: 0px 12px 28px rgba(0, 0, 0, 0.12);
+        }
+
+        .rentTag {
+            position: absolute;
+            top: 14px;
+            left: 14px;
+            background: #004d40;
+            padding: 6px 14px;
+            font-size: 13px;
+            color: white;
+            font-weight: 600;
+            border-radius: 20px;
+        }
+
+        .rentFav {
+            position: absolute;
+            top: 14px;
+            right: 16px;
+            font-size: 20px;
+            color: #777;
+            cursor: pointer;
+        }
+
+        .rentFav:hover {
+            color: var(--rentRed);
+        }
+
+        .rentImg {
+            width: 100%;
+            height: 230px;
+            object-fit: cover;
+            border-radius: 12px;
+            margin-bottom: 12px;
+        }
+
+        .rentName {
+            font-size: 18px;
+            font-weight: 600;
+        }
+
+        .rentPrice {
+            font-size: 15px;
+            color: var(--rentText);
+        }
+
+        @media (max-width: 900px) {
+            .homeHero {
+                flex-direction: column;
+                text-align: center;
+            }
+            .heroVisual img {
+                width: 300px;
+            }
+            .heroActions {
+                justify-content: center;
+            }
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- HERO -->
+    <section class="homeHero">
+        <div class="heroText">
+            <h1>Discover the Perfect Blend<br>of Comfort and Flexibility.</h1>
+            <p>Rent premium-quality furniture with flexible plans. Ideal for students, families, and work-from-home lifestyles.</p>
+
+            <div class="heroActions">
+                <button class="rentBtnPrimary">Start Renting</button>
+                <a href="tel:+919876543210">
+                    <button class="rentBtnCall"><i class="fa-solid fa-phone"></i> 98765-43210</button>
+                </a>
+            </div>
+        </div>
+
+        <div class="heroVisual">
+            <span class="rentBadge">From ₹999/month</span>
+            <img src="https://i.imgur.com/5d8lJ6g.png" alt="">
+        </div>
+    </section>
+
+
+    <!-- COLLECTION TITLE -->
+    <div class="rentalTitleBox">
+        <div class="rentalDivider"></div>
+        <h2>See Our Rental Collections</h2>
+        <p>Choose from stylish, affordable rentals for every room.</p>
+    </div>
+
+    <!-- PRODUCT GRID -->
+    <div class="rentalGrid">
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹499 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/VdoXbJP.jpeg" class="rentImg">
+            <div class="rentName">Wooden Lounge Chair</div>
+            <div class="rentPrice">Price: ₹599 / month</div>
+        </div>
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹479 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/aR5ZxTm.jpeg" class="rentImg">
+            <div class="rentName">Ergonomic Office Chair</div>
+            <div class="rentPrice">Price: ₹599 / month</div>
+        </div>
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹749 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/Co6bWrw.jpeg" class="rentImg">
+            <div class="rentName">Single Metal Bed</div>
+            <div class="rentPrice">Price: ₹899 / month</div>
+        </div>
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹649 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/0REQrnL.jpeg" class="rentImg">
+            <div class="rentName">2-Seater Dining Table Set</div>
+            <div class="rentPrice">Price: ₹799 / month</div>
+        </div>
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹729 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/htkCU3I.jpeg" class="rentImg">
+            <div class="rentName">Round Dining Set</div>
+            <div class="rentPrice">Price: ₹899 / month</div>
+        </div>
+
+        <div class="rentalCard">
+            <span class="rentTag">Now: ₹399 / month</span>
+            <i class="fa-regular fa-heart rentFav"></i>
+            <img src="https://i.imgur.com/t96Q2QW.jpeg" class="rentImg">
+            <div class="rentName">Modern Coffee Table</div>
+            <div class="rentPrice">Price: ₹499 / month</div>
+        </div>
+
+    </div>
+
+</body>
+
+</html>

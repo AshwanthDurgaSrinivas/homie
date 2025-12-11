@@ -1,0 +1,1179 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOMIE Rentals – Furniture on Rent</title>
+
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --red: #c41f1f;
+            --dark: #111;
+            --light: #f9f9f9;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: "Poppins", sans-serif;
+            background: #fff;
+            color: #333;
+            overflow-x: hidden;
+        }
+
+      
+
+        /* ================= HERO – SLIDING ================= */
+        .hero-section {
+            position: relative;
+            height: 100vh;
+            min-height: 600px;
+            overflow: hidden;
+        }
+
+        .hero-track {
+            display: flex;
+            height: 100%;
+            transition: transform 0.9s ease-in-out;
+        }
+
+        .hero-slide {
+            min-width: 100%;
+            height: 100%;
+            position: relative;
+            background: center/cover no-repeat;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+
+        .hero-slide::before {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.55);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+            text-align: center;
+            color: #fff;
+            padding: 0 5%;
+            max-width: 1200px;
+        }
+
+        .hero-content h1 {
+            font-size: 5.2rem;
+            font-weight: 700;
+            margin-bottom: 20px;
+            text-shadow: 0 4px 20px rgba(0, 0, 0, 0.6);
+        }
+
+        .hero-content p {
+            font-size: 1.5rem;
+            margin-bottom: 35px;
+            opacity: 0.95;
+        }
+
+        .hero-btn {
+            padding: 16px 50px;
+            background: var(--red);
+            color: #fff;
+            border: none;
+            border-radius: 10px;
+            font-size: 1.2rem;
+            font-weight: 600;
+            cursor: pointer;
+            transition: all 0.4s;
+            box-shadow: 0 10px 30px rgba(196, 31, 31, 0.4);
+        }
+
+        .hero-btn:hover {
+            background: #fff;
+            color: var(--red);
+            transform: translateY(-6px);
+        }
+
+        .hero-dots {
+            position: absolute;
+            bottom: 40px;
+            left: 50%;
+            transform: translateX(-50%);
+            display: flex;
+            gap: 14px;
+            z-index: 10;
+        }
+
+        .dot {
+            width: 15px;
+            height: 15px;
+            background: rgba(255, 255, 255, 0.5);
+            border-radius: 50%;
+            cursor: pointer;
+            transition: all 0.4s;
+        }
+
+        .dot.active {
+            background: #fff;
+            transform: scale(1.4);
+            box-shadow: 0 0 15px rgba(255, 255, 255, 0.7);
+        }
+
+        /* ================= PRODUCTS ================= */
+        .products-section {
+            padding: 60px 5% 40px;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.8rem;
+            color: #222;
+            margin-bottom: 16px;
+            font-weight: 600;
+        }
+
+        .section-subtitle {
+            font-size: 1.1rem;
+            color: #777;
+            max-width: 700px;
+            margin: 0 auto 60px;
+        }
+
+        .products-grid {
+            display: flex;
+            overflow-x: auto;
+            gap: 25px;
+            padding: 15px 0;
+            scroll-behavior: smooth;
+            scrollbar-width: none;
+        }
+
+        .products-grid::-webkit-scrollbar {
+            display: none;
+        }
+
+        .product-card {
+            min-width: 290px;
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(196, 31, 31, 0.1);
+            border: 1px solid #fdecec;
+            transition: all 0.5s ease;
+        }
+
+        .product-card:hover {
+            transform: translateY(-15px);
+            border-color: var(--red);
+        }
+
+        .product-img {
+            width: 100%;
+            height: 210px;
+            object-fit: cover;
+        }
+
+        .product-info {
+            padding: 22px;
+            text-align: left;
+        }
+
+        .product-info h3 {
+            font-size: 1.4rem;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .product-link {
+            color: var(--red);
+            font-weight: 600;
+            text-decoration: none;
+            display: inline-flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .product-link:hover {
+            gap: 15px;
+        }
+
+        /* ================= STATS ================= */
+        .stats-wrapper {
+            padding: 60px 8%;
+            background: linear-gradient(rgba(255, 255, 255, 0.95), rgba(255, 255, 255, 0.95));
+            text-align: center;
+        }
+
+        .stats-container {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 50px;
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        .stat-box h3 {
+            font-size: 3.8rem;
+            font-weight: 700;
+            color: var(--red);
+        }
+
+        .stat-box p {
+            font-size: 1.2rem;
+            color: #444;
+            font-weight: 500;
+        }
+
+        /* ================= WHAT MAKES US DIFFERENT ================= */
+        .difference-section {
+            position: relative;
+            padding: 40px 5% 160px;
+            background: linear-gradient(rgba(0, 0, 0, 0.6), rgba(0, 0, 0, 0.6)),
+                url(https://media.istockphoto.com/id/1184451844/photo/red-leather-capitone-background-texture.jpg?s=612x612&w=0&k=20&c=eLpwbNzF83UamOEyzzJBcXhYma3Td7w9VoeVckB3Vcw=) center/cover no-repeat fixed;
+            color: #fff;
+            text-align: center;
+        }
+
+        .difference-content {
+            max-width: 1300px;
+            margin: 0 auto;
+        }
+
+        .difference-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            margin-bottom: 18px;
+            color: #fff;
+        }
+
+        .difference-subtitle {
+            font-size: 1.3rem;
+            max-width: 800px;
+            margin: 0 auto 70px;
+            opacity: 0.92;
+        }
+
+        .difference-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 28px;
+        }
+
+        .diff-card {
+            background: rgba(255, 255, 255, 0.14);
+            backdrop-filter: blur(14px);
+            border: 1px solid rgba(255, 255, 255, 0.18);
+            border-radius: 18px;
+            padding: 32px 22px;
+            transition: all 0.4s ease;
+        }
+
+        .diff-card:hover {
+            transform: translateY(-12px) !important;
+            background: rgba(255, 255, 255, 0.22) !important;
+            border-color: #fff !important;
+        }
+
+        .diff-icon {
+            width: 70px;
+            height: 70px;
+            background: var(--red);
+            color: #fff;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            margin: 0 auto 22px;
+            font-size: 1.9rem;
+            box-shadow: 0 8px 25px rgba(196, 31, 31, 0.45);
+            transition: 0.4s;
+        }
+
+        .diff-card:hover .diff-icon {
+            background: #fff;
+            color: var(--red);
+            transform: scale(1.1);
+        }
+
+        .diff-card h3 {
+            font-size: 1.35rem;
+            margin-bottom: 14px;
+            color: #fff;
+        }
+
+        .diff-card p {
+            font-size: 0.98rem;
+            line-height: 1.7;
+            opacity: 0.95;
+        }
+
+        /* ================= MORE PERSPECTIVES ================= */
+        #perspectives {
+            padding: 60px 5% 120px;
+        }
+
+        .perspectives-inner {
+            max-width: 1400px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            gap: 60px;
+            flex-wrap: wrap;
+        }
+
+        .perspectives-title {
+            font-size: 2.8rem;
+            font-weight: 600;
+            color: #c0392b;
+            line-height: 1.15;
+            flex: 0 1 260px;
+            text-align: left;
+        }
+
+        .cards-wrapper {
+            flex: 1;
+            min-width: 0;
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 36px;
+        }
+
+        .card {
+            background: #fff;
+            border-radius: 20px;
+            overflow: hidden;
+            box-shadow: 0 12px 40px rgba(231, 76, 60, 0.12);
+            transition: transform 0.4s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-12px);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 300px;
+            object-fit: cover;
+        }
+
+        .card-content {
+            padding: 32px;
+        }
+
+        .card h3 {
+            font-size: 24px;
+            color: #e74c3c;
+            margin-bottom: 12px;
+        }
+
+        .card p {
+            font-size: 15.5px;
+            line-height: 1.7;
+            color: #555;
+        }
+
+        .text-first {
+            display: flex;
+            flex-direction: column;
+        }
+
+        .text-first .card-content {
+            order: 1;
+        }
+
+        .text-first .card-img {
+            order: 2;
+        }
+
+        /* ================= TRUSTED BY – INFINITE MARQUEE ================= */
+        .testi-multi-lang {
+            padding: 100px 5% 120px;
+            background: linear-gradient(135deg, #fffafa, #fdf4f4);
+            text-align: center;
+            overflow: hidden;
+        }
+
+        .testi-container {
+            max-width: 1350px;
+            margin: 0 auto;
+        }
+
+        .testi-main-head {
+            font-size: 2.4rem;
+            font-weight: 600;
+            color: #1a1a1a;
+            margin-bottom: 50px;
+            line-height: 1.3;
+        }
+
+        .testi-scroller {
+            overflow: hidden;
+            position: relative;
+        }
+
+        .testi-track {
+            display: flex;
+            gap: 26px;
+            will-change: transform;
+        }
+
+        .testi-tiny {
+            min-width: 290px;
+            background: #fff;
+            border-radius: 16px;
+            padding: 22px 18px;
+            box-shadow: 0 8px 25px rgba(196, 31, 31, 0.11);
+            border: 1px solid #ffe0e0;
+            transition: transform 0.3s;
+        }
+
+        .testi-tiny:hover {
+            transform: translateY(-10px);
+        }
+
+        .t-rating {
+            color: #ffc107;
+            font-size: 1.2rem;
+            margin-bottom: 12px;
+        }
+
+        .t-quote {
+            font-size: 1rem;
+            line-height: 1.6;
+            color: #333;
+            margin-bottom: 16px;
+            font-style: italic;
+            min-height: 65px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            text-align: left;
+        }
+
+        .t-person {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            text-align: left;
+        }
+
+        .t-person img {
+            width: 44px;
+            height: 44px;
+            border-radius: 50%;
+            object-fit: cover;
+            border: 3px solid #c41f1f;
+        }
+
+        .t-meta strong {
+            font-size: 0.98rem;
+            color: #c41f1f;
+            display: block;
+        }
+
+        .t-meta small {
+            font-size: 0.82rem;
+            color: #777;
+            display: block;
+        }
+
+        /* ================= FAQ ================= */
+        .faq-section {
+            padding: 80px 5% 100px;
+            background: #fafafa;
+        }
+
+        .faq-inner {
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .faq-title {
+            font-size: 2.4rem;
+            font-weight: 600;
+            text-align: center;
+            margin-bottom: 30px;
+        }
+
+        .faq-subtitle {
+            text-align: center;
+            color: #666;
+            margin-bottom: 40px;
+            font-size: 0.98rem;
+        }
+
+        .faq-item {
+            border-radius: 12px;
+            background: #fff;
+            margin-bottom: 12px;
+            border: 1px solid #eee;
+            overflow: hidden;
+        }
+
+        .faq-question {
+            width: 100%;
+            padding: 16px 20px;
+            background: #fff;
+            border: none;
+            outline: none;
+            text-align: left;
+            font-size: 0.98rem;
+            font-weight: 500;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            cursor: pointer;
+        }
+
+        .faq-icon {
+            margin-left: 10px;
+            font-size: 1.2rem;
+            color: #c41f1f;
+            transition: transform 0.3s;
+        }
+
+        .faq-answer {
+            max-height: 0;
+            overflow: hidden;
+            padding: 0 20px;
+            font-size: 0.92rem;
+            color: #555;
+            line-height: 1.6;
+            transition: max-height 0.3s ease, padding-bottom 0.3s ease;
+        }
+
+        .faq-item.open .faq-answer {
+            max-height: 200px;
+            padding-bottom: 14px;
+        }
+
+        .faq-item.open .faq-icon {
+            transform: rotate(180deg);
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media (max-width: 1024px) {
+            .hero-content h1 {
+                font-size: 3.8rem;
+            }
+
+            .perspectives-inner {
+                flex-direction: column;
+                text-align: center;
+                gap: 50px;
+                align-items: center;
+            }
+
+            .perspectives-title {
+                text-align: center;
+            }
+
+            .cards-wrapper {
+                grid-template-columns: 1fr;
+                gap: 40px;
+            }
+
+            .card {
+                max-width: 500px;
+                margin: 0 auto;
+            }
+
+            .card-img {
+                height: 280px;
+            }
+        }
+
+        @media (max-width: 768px) {
+            .hero-content h1 {
+                font-size: 2.9rem;
+            }
+
+            .hero-content p {
+                font-size: 1.1rem;
+            }
+
+            .section-title {
+                font-size: 2.2rem;
+            }
+
+            .difference-title {
+                font-size: 2.4rem;
+            }
+
+            .difference-subtitle {
+                font-size: 1.1rem;
+            }
+
+            .testi-main-head {
+                font-size: 2rem;
+            }
+
+            .testi-tiny {
+                min-width: 260px;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero-content h1 {
+                font-size: 2.3rem;
+            }
+
+            .hero-btn {
+                padding: 12px 30px;
+                font-size: 1rem;
+            }
+
+            .testi-tiny {
+                min-width: calc(100vw - 80px);
+            }
+
+            .faq-title {
+                font-size: 2rem;
+            }
+        }
+    </style>
+</head>
+
+<body>
+    <!-- NAVBAR (from nav.html using your script.js include logic) -->
+    <div include-html="nav.html"></div>
+
+    <!-- ================= HERO ================= -->
+    <section class="hero-section">
+        <div class="hero-track" id="heroTrack">
+            <div class="hero-slide"
+                style="background-image:url('https://wallpapershome.com/images/pages/pic_h/27295.jpg');">
+                <div class="hero-content">
+                    <h1>Furniture on Rent<br>for Smart City Living</h1>
+                    <p>Fully furnish your home in Hyderabad within 24 hours – without buying anything.</p>
+                    <button class="hero-btn" onclick="location.href='shop.html'">Browse Rental Plans</button>
+                </div>
+            </div>
+
+            <div class="hero-slide" style="background-image:url('https://images2.alphacoders.com/647/647567.jpg');">
+                <div class="hero-content">
+                    <h1>Move In Today,<br>Pay Monthly</h1>
+                    <p>Flexible rentals for students, IT professionals and families shifting to the city.</p>
+                    <button class="hero-btn" onclick="location.href='shop.html'">Set Up My Home</button>
+                </div>
+            </div>
+
+            <div class="hero-slide"
+                style="background-image:url('https://plus.unsplash.com/premium_photo-1661765778256-169bf5e561a6?w=1920');">
+                <div class="hero-content">
+                    <h1>Stylish Homes,<br>Zero Ownership Stress</h1>
+                    <p>Premium sofas, beds, wardrobes and more – serviced, upgraded and maintained by us.</p>
+                    <button class="hero-btn" onclick="location.href='shop.html'">Explore Collections</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="hero-dots">
+            <div class="dot active" data-index="0"></div>
+            <div class="dot" data-index="1"></div>
+            <div class="dot" data-index="2"></div>
+        </div>
+    </section>
+
+    <!-- ================= PRODUCTS ================= -->
+    <section class="products-section">
+        <h2 class="section-title">Explore our furniture & home furnishing range</h2>
+        <p class="section-subtitle">Premium quality rental furniture for every kind of home in Hyderabad.</p>
+
+        <div class="products-grid">
+            <div class="product-card">
+                <img src="https://images.pexels.com/photos/276583/pexels-photo-276583.jpeg" alt="Sofa"
+                    class="product-img" />
+                <div class="product-info">
+                    <h3>Living Room Packages</h3>
+                    <p>Sofas, coffee tables & TV units ready in one click.</p>
+                    <a href="shop.html#Living" class="product-link">View Living Room →</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://www.goodsandbeds.com/cdn/shop/files/Sdd1e3000b65143b5855567b58a0debaa4_1200x1200.jpg"
+                    alt="Chair" class="product-img" />
+                <div class="product-info">
+                    <h3>Work From Home Setup</h3>
+                    <p>Study tables & ergonomic chairs for long hours.</p>
+                    <a href="shop.html#combos" class="product-link">Setup Workspace →</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://e0.pxfuel.com/wallpapers/838/12/desktop-wallpaper-decorative-lights-hanging-lights-ambient-lighting-graphy-editor-s-picks-for-iphone-android-mobile-and.jpg"
+                    alt="Lighting" class="product-img" />
+                <div class="product-info">
+                    <h3>Bedroom Combos</h3>
+                    <p>Beds, mattresses & storage for every BHK size.</p>
+                    <a href="shop.html#Bedroom" class="product-link">View Bedroom →</a>
+                </div>
+            </div>
+            <div class="product-card">
+                <img src="https://img.freepik.com/free-photo/still-life-vase-with-artificial-flowers-living-room_169016-5185.jpg?w=740"
+                    alt="Decor" class="product-img" />
+                <div class="product-info">
+                    <h3>Add-On Appliances</h3>
+                    <p>Fridge, washing machine, microwave & more on rent.</p>
+                    <a href="shop.html#office" class="product-link">Browse Appliances →</a>
+                </div>
+            </div>
+        </div>
+
+        <!-- STATS -->
+        <div class="stats-wrapper">
+            <div class="stats-container">
+                <div class="stat-box">
+                    <h3 class="number-count" data-count="2500">0</h3>
+                    <p>Homes Furnished</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="number-count" data-count="4200">0</h3>
+                    <p>Products on Rent</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="number-count" data-count="24">0</h3>
+                    <p>Hour Delivery Slots</p>
+                </div>
+                <div class="stat-box">
+                    <h3 class="number-count" data-count="4">0</h3>
+                    <p>Major IT Corridors</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= WHAT MAKES US DIFFERENT ================= -->
+    <section class="difference-section">
+        <div class="difference-content">
+            <h2 class="difference-title">What Makes Us Different</h2>
+            <p class="difference-subtitle">
+                HOMIE Rentals is built for Hyderabad life – quick moves, compact spaces and zero headache furniture.
+            </p>
+
+            <div class="difference-grid">
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-truck-fast"></i></div>
+                    <h3>Delivery Within 24 Hours</h3>
+                    <p>
+                        Place your order today and get your furniture delivered and installed within 24 hours in most
+                        Hyderabad
+                        locations.
+                    </p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-sync"></i></div>
+                    <h3>Swap & Upgrade Anytime</h3>
+                    <p>
+                        Changed flats or roommates? Swap, upgrade or add furniture as your needs grow – without buying
+                        anything new.
+                    </p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-headset"></i></div>
+                    <h3>Dedicated Move-In Support</h3>
+                    <p>
+                        From Hitech City to Miyapur, our support team coordinates delivery, installation and pickup
+                        around your
+                        schedule.
+                    </p>
+                </div>
+                <div class="diff-card">
+                    <div class="diff-icon"><i class="fas fa-heart"></i></div>
+                    <h3>No Maintenance Stress</h3>
+                    <p>
+                        Any issue with the product? We repair or replace it. You focus on your work, not on hunting
+                        carpenters.
+                    </p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= MORE PERSPECTIVES ================= -->
+    <section id="perspectives">
+        <div class="perspectives-inner">
+            <h2 class="perspectives-title">More<br />Perspectives</h2>
+
+            <div class="cards-wrapper">
+                <div class="card">
+                    <img src="https://rentwow.ca/uploads/slider/image--29--14478.png" alt="Sustainable" class="card-img" />
+                    <div class="card-content">
+                        <h3>Designed for Rental Life</h3>
+                        <p>
+                            All our furniture is engineered for frequent moves, compact lifts, and easy assembly in
+                            high-rise
+                            apartments across Hyderabad.
+                        </p>
+                    </div>
+                </div>
+
+                <div class="card text-first">
+                    <div class="card-content">
+                        <h3>Perfect for IT Corridors</h3>
+                        <p>
+                            Whether you stay in Hitech City, Gachibowli or Financial District, our curated packages suit
+                            fast-paced
+                            work-from-home life.
+                        </p>
+                    </div>
+                    <img src="https://amanysalah.com/wp-content/uploads/2023/11/corridor-design-6-1024x1024.webp"
+                        alt="Elegance" class="card-img" />
+                </div>
+
+                <div class="card">
+                    <img src="https://robustmagazine.com/wp-content/uploads/2024/10/91FhOcypxuL._AC_SL1500_.jpg"
+                        alt="Longevity" class="card-img" />
+                    <div class="card-content">
+                        <h3>Flexible for Every BHK</h3>
+                        <p>
+                            Studio, 1BHK in Madhapur or 3BHK in KPHB – mix and match rental sets so you only pay for
+                            what you really
+                            use.
+                        </p>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= TRUSTED BY – INFINITE MARQUEE ================= -->
+    <section class="testi-multi-lang">
+        <div class="testi-container">
+            <h2 class="testi-main-head">
+                Trusted by 2,500+ Homes Across Hyderabad
+            </h2>
+
+            <div class="testi-scroller">
+                <div class="testi-track" id="testiTrack">
+                    <!-- 1 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “Got my entire 1BHK in Hitech City furnished in less than 24 hours. Sofa and bed quality is
+                            excellent.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/men/32.jpg" alt="Ajay R" />
+                            <div class="t-meta">
+                                <strong>Ajay R</strong>
+                                <small>Hitech City, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 2 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “Booked bedroom set at night, delivered next evening in Madhapur. Team handled installation
+                            very neatly.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/women/45.jpg" alt="Neha Singh" />
+                            <div class="t-meta">
+                                <strong>Neha Singh</strong>
+                                <small>Madhapur, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 3 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “Moved to a new flat in KPHB and rented everything – dining, beds, wardrobe. No need to buy
+                            single item.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/men/71.jpg" alt="Rahul Verma" />
+                            <div class="t-meta">
+                                <strong>Rahul Verma</strong>
+                                <small>KPHB, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 4 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “Work-from-home setup delivered in Kondapur in 24 hours. Chair is super comfortable for long
+                            calls.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/women/12.jpg" alt="Divya Rao" />
+                            <div class="t-meta">
+                                <strong>Divya Rao</strong>
+                                <small>Kondapur, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 5 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “I shifted from PG to a 2BHK in Gachibowli. HOMIE Rentals furnished the entire home in one
+                            visit.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/men/83.jpg" alt="Sandeep Kumar" />
+                            <div class="t-meta">
+                                <strong>Sandeep Kumar</strong>
+                                <small>Gachibowli, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 6 -->
+                    <div class="testi-tiny">
+                        <div class="t-rating">★★★★★</div>
+                        <p class="t-quote">
+                            “Family moved to Miyapur with kids. Rented kids’ beds, study tables and wardrobes – delivery
+                            was on time.”
+                        </p>
+                        <div class="t-person">
+                            <img src="https://randomuser.me/api/portraits/women/28.jpg" alt="Keerthi N" />
+                            <div class="t-meta">
+                                <strong>Keerthi N</strong>
+                                <small>Miyapur, Hyderabad</small>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ================= FAQ ================= -->
+    <section class="faq-section">
+        <div class="faq-inner">
+            <h2 class="faq-title">Frequently Asked Questions</h2>
+            <p class="faq-subtitle">
+                Quick answers about HOMIE Rentals furniture on rent in Hyderabad.
+            </p>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How fast can you deliver in Hyderabad?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    In most prime areas like Hitech City, Madhapur, Kondapur, KPHB, Gachibowli and Miyapur, we deliver
+                    and install
+                    furniture within 24 hours of order confirmation.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do I need to pay any security deposit?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Yes, a small refundable security deposit is required depending on your rental plan and number of
+                    products. It
+                    is returned after pickup, once items are verified.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Is delivery and installation included in the rent?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Yes, delivery, installation and basic assembly are included in the plan for all supported pin codes
+                    in
+                    Hyderabad.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What is the minimum rental period?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Our plans usually start from 3 months. For some categories and locations, we offer 1-month trial
+                    plans as
+                    well.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Can I upgrade or swap items in the middle of the plan?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Yes, you can request an upgrade or swap for selected products. Our team will guide you with any
+                    difference in
+                    rent or deposit if applicable.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    What happens if any product gets damaged?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Normal wear and tear is covered. For physical damage or misuse, a nominal repair charge may be
+                    applicable as
+                    per our policy.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    Do you provide furniture packages for full homes?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Yes, we have ready-made sets for 1BHK, 2BHK and 3BHK homes, plus custom combos for students and
+                    working
+                    professionals.
+                </div>
+            </div>
+
+            <div class="faq-item">
+                <button class="faq-question">
+                    How do I place an order with HOMIE Rentals?
+                    <span class="faq-icon"><i class="fa-solid fa-chevron-down"></i></span>
+                </button>
+                <div class="faq-answer">
+                    Just explore our products on the Shop page, add items to cart, select your rental duration and
+                    submit your
+                    details. Our team will confirm availability and delivery slot.
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER (if you have footer.html) -->
+    <div include-html="footer.html"></div>
+
+    <!-- Your include-html loader & any global scripts -->
+    <script src="script.js"></script>
+
+    <script>
+        /* ================= HERO SLIDER (HORIZONTAL) ================= */
+        const heroTrack = document.getElementById("heroTrack");
+        const heroSlides = document.querySelectorAll(".hero-slide");
+        const heroDots = document.querySelectorAll(".hero-dots .dot");
+        let heroIndex = 0;
+        const heroTotal = heroSlides.length;
+        const HERO_INTERVAL = 6000;
+
+        function setHeroSlide(index) {
+            heroIndex = index;
+            heroTrack.style.transform = `translateX(-${index * 100}%)`;
+            heroDots.forEach(d => d.classList.remove("active"));
+            if (heroDots[index]) heroDots[index].classList.add("active");
+        }
+
+        heroDots.forEach(dot => {
+            dot.addEventListener("click", () => {
+                const i = parseInt(dot.getAttribute("data-index"), 10);
+                setHeroSlide(i);
+            });
+        });
+
+        setHeroSlide(0);
+        setInterval(() => {
+            heroIndex = (heroIndex + 1) % heroTotal;
+            setHeroSlide(heroIndex);
+        }, HERO_INTERVAL);
+
+        /* ================= COUNTER ANIMATION ================= */
+        const counters = document.querySelectorAll(".number-count");
+        const counterObserver = new IntersectionObserver(
+            entries => {
+                entries.forEach(entry => {
+                    if (entry.isIntersecting) {
+                        const target = parseInt(entry.target.getAttribute("data-count"));
+                        let count = 0;
+                        const increment = target / 150;
+                        const el = entry.target;
+
+                        const timer = setInterval(() => {
+                            count += increment;
+                            if (count >= target) {
+                                clearInterval(timer);
+                                el.textContent =
+                                    target >= 1000
+                                        ? target.toLocaleString() + "+"
+                                        : target + "+";
+                            } else {
+                                el.textContent =
+                                    Math.ceil(count).toLocaleString() +
+                                    (target >= 1000 ? "" : "+");
+                            }
+                        }, 15);
+
+                        counterObserver.unobserve(el);
+                    }
+                });
+            },
+            { threshold: 0.7 }
+        );
+
+        counters.forEach(c => counterObserver.observe(c));
+
+        /* ================= TRUSTED BY – INFINITE MARQUEE JS ================= */
+        const track = document.getElementById("testiTrack");
+        // Duplicate testimonials for seamless loop
+        track.innerHTML += track.innerHTML;
+
+        let offset = 0;
+        const MARQUEE_SPEED = 0.5; // medium speed
+        let paused = false;
+
+        function marqueeStep() {
+            if (!paused) {
+                offset -= MARQUEE_SPEED;
+                const halfWidth = track.scrollWidth / 2;
+                // Reset when half travelled (since content is duplicated)
+                if (Math.abs(offset) >= halfWidth) {
+                    offset = 0;
+                }
+                track.style.transform = `translateX(${offset}px)`;
+            }
+            requestAnimationFrame(marqueeStep);
+        }
+
+        const scroller = document.querySelector(".testi-scroller");
+        scroller.addEventListener("mouseenter", () => (paused = true));
+        scroller.addEventListener("mouseleave", () => (paused = false));
+
+        requestAnimationFrame(marqueeStep);
+
+        /* ================= FAQ ACCORDION ================= */
+        const faqItems = document.querySelectorAll(".faq-item");
+
+        faqItems.forEach(item => {
+            const btn = item.querySelector(".faq-question");
+            btn.addEventListener("click", () => {
+                // Close others
+                faqItems.forEach(i => {
+                    if (i !== item) i.classList.remove("open");
+                });
+                // Toggle current
+                item.classList.toggle("open");
+            });
+        });
+    </script>
+</body>
+
+</html>

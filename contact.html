@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us – Furniture Rental</title>
+
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600&display=swap" rel="stylesheet">
+
+    <style>
+        :root {
+            --red: #d6001c;
+            --dark: #222;
+            --light: #777;
+            --bg: #fafafa;
+            --white: #fff;
+        }
+
+        /* RESET */
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: #fff;
+            margin-top: 120px;
+        }
+
+        /* ================= HERO SECTION ================= */
+        .hero {
+            width: 100%;
+            padding: 100px 20px;
+            text-align: center;
+            background: url('img/contact-us-banner.jpg') center/cover no-repeat;
+            color: white;
+            position: relative;
+        }
+
+        .hero::after {
+            content: "";
+            position: absolute;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.45);
+        }
+
+        .hero-content {
+            position: relative;
+            z-index: 2;
+        }
+
+        .hero h1 {
+            font-size: 42px;
+            font-weight: 700;
+        }
+
+        .hero p {
+            margin-top: 10px;
+            font-size: 18px;
+            opacity: .9;
+        }
+
+        /* ================= CONTACT INFO BOXES ================= */
+        .contact-wrapper {
+            width: 90%;
+            margin: 60px auto;
+            display: grid;
+            grid-template-columns: 1fr 1fr 1fr;
+            gap: 30px;
+        }
+
+        .contact-card {
+            background: #fff;
+            padding: 30px 25px;
+            text-align: center;
+            border-radius: 16px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 20px rgba(208, 7, 7, 0.08);
+            transition: .3s;
+        }
+
+        .contact-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 8px 30px rgba(188, 32, 32, 0.12) !important;
+        }
+
+        .contact-card i {
+            font-size: 38px;
+            color: var(--red);
+            margin-bottom: 15px;
+        }
+
+
+        .contact-card h4 {
+            font-size: 20px;
+            margin-bottom: 10px;
+            font-weight: 600;
+        }
+
+        .contact-card p {
+            font-size: 15px;
+            color: var(--light);
+        }
+
+        /* ================= CONTACT FORM SECTION ================= */
+        .form-section {
+            width: 90%;
+            margin: 70px auto;
+            display: flex;
+            align-items: flex-start;
+            justify-content: space-between;
+            gap: 40px;
+            flex-wrap: wrap;
+        }
+
+        .form-left {
+            flex: 1;
+        }
+
+        .form-left h2 {
+            font-size: 32px;
+            font-weight: 700;
+            color: var(--dark);
+        }
+
+        .form-left p {
+            margin-top: 10px;
+            color: #555;
+            font-size: 15px;
+        }
+
+        .contact-form {
+            flex: 1;
+            background: #fff;
+            padding: 30px;
+            border-radius: 16px;
+            border: 1px solid #eee;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.08);
+        }
+
+        .contact-form input,
+        .contact-form textarea {
+            width: 100%;
+            padding: 14px;
+            margin-bottom: 15px;
+            border-radius: 10px;
+            border: 1px solid #ddd;
+            font-size: 15px;
+        }
+
+        .contact-form input:focus,
+        .contact-form textarea:focus {
+            outline: none;
+            border-color: var(--red);
+        }
+
+        .contact-form button {
+            width: 100%;
+            padding: 14px;
+            border: none;
+            background: var(--red);
+            color: white;
+            border-radius: 10px;
+            font-size: 17px;
+            font-weight: 600;
+            cursor: pointer;
+            transition: .3s;
+        }
+
+        .contact-form button:hover {
+            background: #b50017;
+        }
+
+        /* ================= MAP ================= */
+        .map-section {
+            width: 90%;
+            margin: 50px auto 100px;
+        }
+
+        .map-section iframe {
+            width: 100%;
+            height: 350px;
+            border-radius: 16px;
+            border: 0;
+        }
+
+        /* ================= RESPONSIVE ================= */
+        @media(max-width:900px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr 1fr;
+            }
+        }
+
+        @media(max-width:700px) {
+            .contact-wrapper {
+                grid-template-columns: 1fr;
+            }
+
+            .hero h1 {
+                font-size: 32px;
+            }
+
+            .form-section {
+                flex-direction: column;
+            }
+
+        }
+
+        input.error,
+        textarea.error {
+            border-color: #d6001c !important;
+            background: #ffe5e8;
+        }
+
+        @keyframes shakeError {
+            0% {
+                transform: translateX(0);
+            }
+
+            25% {
+                transform: translateX(-3px);
+            }
+
+            50% {
+                transform: translateX(3px);
+            }
+
+            75% {
+                transform: translateX(-2px);
+            }
+
+            100% {
+                transform: translateX(0);
+            }
+        }
+
+        .error-shake {
+            animation: shakeError 0.3s;
+        }
+
+
+        .faq-box {
+            margin-top: 20px;
+        }
+
+        .faq-item {
+            margin-bottom: 18px;
+            padding: 12px 15px;
+            background: #f9f9f9;
+            border-radius: 8px;
+            border-left: 4px solid red;
+            transition: 0.3s;
+        }
+
+        .faq-item:hover {
+            background: #ffeeee;
+            border-left-color: red;
+        }
+
+        .faq-item h4 {
+            font-size: 16px;
+            margin-bottom: 6px;
+            font-weight: 600;
+        }
+
+        .faq-item p {
+            font-size: 14px;
+            margin: 0;
+            color: #555;
+        }
+    </style>
+</head>
+
+<body>
+    <div include-html="nav.html"></div>
+
+    <!-- HERO SECTION -->
+    <section class="hero">
+        <div class="hero-content">
+            <h1>Contact Us</h1>
+            <p>We’re here to help you furnish your home with comfort & style.</p>
+        </div>
+    </section>
+
+    <!-- CONTACT INFO BOXES -->
+    <div class="contact-wrapper">
+
+        <div class="contact-card">
+            <i class="bi bi-geo-alt-fill"></i>
+            <h4>Our Location</h4>
+            <p> H.No.2-50/14/1, Chanda Naik Thanda, Khanamet, Madhapur,
+                Hyderabad - 500081, Telangana</p>
+        </div>
+
+        <div class="contact-card">
+            <i class="bi bi-telephone-fill"></i>
+            <h4>Phone Number</h4>
+            <p> +91 98765 43210</p>
+        </div>
+
+        <div class="contact-card">
+            <i class="bi bi-envelope-fill"></i>
+            <h4>Email Address</h4>
+            <p>info@myhomie.in</p>
+        </div>
+
+    </div>
+
+    <!-- CONTACT FORM SECTION -->
+    <div class="form-section">
+        <div class="form-left">
+            <h2>Get In Touch</h2>
+            <p>Have questions? Need help selecting furniture?
+                Send us a message and our team will get back to you shortly.</p>
+
+            <div class="faq-box">
+                <div class="faq-item">
+                    <h4>📦 Do you offer rental furniture?</h4>
+                    <p>Yes! We provide furniture on rent for homes, offices, and studios.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>🚚 How long does delivery take?</h4>
+                    <p>Most products are delivered within 24 hours depending on your location.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>🔧 Do you handle installation?</h4>
+                    <p>Absolutely! Our team installs every item at no extra cost.</p>
+                </div>
+
+                <div class="faq-item">
+                    <h4>💳 What payment options are available?</h4>
+                    <p>We accept UPI, cards, EMI, and cash-on-delivery for selected items.</p>
+                </div>
+            </div>
+        </div>
+
+
+        <form class="contact-form" id="contactForm">
+            <input type="text" id="name" placeholder="Your Name">
+            <input type="email" id="email" placeholder="Your Email">
+            <input type="text" id="subject" placeholder="Subject">
+            <textarea id="message" placeholder="Your Message" rows="5"></textarea>
+            <button type="submit">Send Message</button>
+
+            <p id="formMsg" style="margin-top:10px; font-size:15px;"></p>
+        </form>
+
+
+    </div>
+
+    <!-- MAP -->
+    <div class="map-section">
+        <iframe
+            src="https://www.google.com/maps/embed?pb=!1m18!1m12!1m3!1d3617.787580265184!2d78.3910226!3d17.454411600000004!2m3!1f0!2f0!3f0!3m2!1i1024!2i768!4f13.1!3m3!1m2!1s0x3bcb91ea1925d86b%3A0xef590a60eae4ca03!2sHomie%20Furniture%20Rentals!5e1!3m2!1sen!2sin!4v1765366210928!5m2!1sen!2sin"
+            width="600" height="450" style="border:0;" allowfullscreen="" loading="lazy"
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
+    </div>
+
+    <div include-html="footer.html"></div>
+    <script src="script.js"></script>
+    <script>
+        const form = document.getElementById("contactForm");
+        const msg = document.getElementById("formMsg");
+
+        form.addEventListener("submit", function (e) {
+            e.preventDefault();
+
+            // Get values
+            let name = document.getElementById("name");
+            let email = document.getElementById("email");
+            let subject = document.getElementById("subject");
+            let message = document.getElementById("message");
+
+            // Remove old errors
+            [name, email, subject, message].forEach(input => {
+                input.classList.remove("error", "error-shake");
+            });
+
+            msg.innerHTML = "";
+            msg.style.color = "#d6001c";
+
+            let error = false;
+
+            // Check required fields
+            if (name.value.trim() === "") {
+                name.classList.add("error", "error-shake");
+                error = true;
+            }
+            if (email.value.trim() === "") {
+                email.classList.add("error", "error-shake");
+                error = true;
+            }
+            if (subject.value.trim() === "") {
+                subject.classList.add("error", "error-shake");
+                error = true;
+            }
+            if (message.value.trim() === "") {
+                message.classList.add("error", "error-shake");
+                error = true;
+            }
+
+            // Validate email format
+            let emailPattern = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+            if (email.value.trim() !== "" && !emailPattern.test(email.value)) {
+                email.classList.add("error", "error-shake");
+                msg.innerHTML = "Please enter a valid email address.";
+                return;
+            }
+
+            if (error) {
+                msg.innerHTML = "Please fill all required fields.";
+                return;
+            }
+
+            // SUCCESS
+            msg.style.color = "green";
+            msg.innerHTML = "Message sent successfully! We will contact you soon.";
+
+            // Clear fields
+            name.value = "";
+            email.value = "";
+            subject.value = "";
+            message.value = "";
+
+        });
+    </script>
+
+</body>
+
+</html>

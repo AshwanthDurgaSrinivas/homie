@@ -1,0 +1,475 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>HOMIE Rentals – Shop Furniture</title>
+
+    <!-- fonts + icons -->
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet" />
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+
+    <style>
+        :root {
+            --red: #d6001c;
+            --dark: #222;
+            --text: #666;
+            --border: #ececec;
+            --white: #fff;
+            --light: #f8f8f8;
+        }
+
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: "Poppins", sans-serif;
+        }
+
+        body {
+            background: var(--light);
+            padding-top: 120px;
+            /* space for navbar include */
+            scroll-behavior: smooth;
+        }
+
+        .hero {
+            width: 100%;
+            height: 60vh;
+            background: url('https://krintos.com/images/head_banner1.png') center/cover no-repeat;
+            position: relative;
+        }
+
+        /* FIX FOR SMALL SCREENS */
+        @media (max-width: 768px) {
+            .hero {
+                height: 40vh;
+                /* Reduce height so less cropping */
+                background-position: top center;
+                /* Show main subject properly */
+            }
+        }
+
+        @media (max-width: 480px) {
+            .hero {
+                height: 30vh;
+                background-size: contain;
+                /* FULL image visible */
+                background-repeat: no-repeat;
+                background-color: #fff;
+                /* Optional filler color */
+            }
+        }
+
+
+
+
+
+
+
+        /* CATEGORY NAV */
+        .cat-nav {
+            width: 90%;
+            max-width: 1200px;
+            margin: 30px auto;
+            display: flex;
+            justify-content: center;
+            gap: 14px;
+            flex-wrap: wrap;
+        }
+
+        .cat-nav a {
+            padding: 10px 22px;
+            background: var(--white);
+            border-radius: 999px;
+            border: 1px solid var(--border);
+            font-size: 14px;
+            color: var(--dark);
+            text-decoration: none;
+            transition: .25s;
+        }
+
+        .cat-nav a:hover {
+            background: var(--red);
+            color: white;
+            border-color: var(--red);
+        }
+
+        /* SECTION HEADING */
+        .section {
+            width: 90%;
+            max-width: 1200px;
+            margin: 40px auto;
+        }
+
+        .section h2 {
+            font-size: 26px;
+            margin-bottom: 18px;
+            color: var(--dark);
+        }
+
+        /* PRODUCT GRID */
+        .grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 22px;
+        }
+
+        /* PRODUCT CARD */
+        .card {
+            background: white;
+            border-radius: 16px;
+            overflow: hidden;
+            border: 1px solid var(--border);
+            transition: .3s;
+        }
+
+        .card:hover {
+            transform: translateY(-6px);
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.09);
+            border-color: var(--red);
+        }
+
+        .card-img {
+            width: 100%;
+            height: 180px;
+            object-fit: cover;
+        }
+
+        .card-body {
+            padding: 15px;
+        }
+
+        .card-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 6px;
+            color: var(--dark);
+        }
+
+        .desc {
+            font-size: 13px;
+            color: var(--text);
+            margin-bottom: 12px;
+            min-height: 35px;
+        }
+
+        .price {
+            font-size: 16px;
+            font-weight: 600;
+            color: var(--red);
+            margin-bottom: 10px;
+        }
+
+        .btn {
+            width: 100%;
+            background: var(--red);
+            color: white;
+            padding: 10px;
+            border-radius: 8px;
+            border: none;
+            cursor: pointer;
+            transition: .3s;
+            font-size: 14px;
+        }
+
+        .btn:hover {
+            background: #b80017;
+        }
+
+        /* SMALL TEXT LINK UNDER CARDS (optional) */
+        .small-link {
+            font-size: 12px;
+            color: var(--text);
+            display: block;
+            text-align: center;
+            margin-top: 6px;
+            text-decoration: none;
+        }
+
+        .small-link:hover {
+            color: var(--red);
+        }
+    </style>
+</head>
+
+<body>
+
+    <!-- NAV INCLUDE -->
+    <div include-html="nav.html"></div>
+
+    <!-- HERO -->
+    <section class="hero">
+
+    </section>
+
+    <!-- CATEGORY NAV -->
+    <div class="cat-nav">
+        <a href="#combos">Combo's</a>
+        <a href="#Bedroom">Bedroom </a>
+        <a href="#Living">Living Room</a>
+        <a href="#dining">Dining</a>
+        <a href="#office">Office</a>
+     
+    </div>
+
+    <!-- ============= COMBOS SECTION ============= -->
+    <section class="section" id="combos">
+        <h2>Combo Packages</h2>
+
+        <div class="grid">
+            <!-- card 1 -->
+            <div class="card" data-product="Student Starter Pack" data-price="₹2,500 / month">
+                <img class="card-img" src="https://m.media-amazon.com/images/I/719yRcXxbHL.jpg"
+                    alt="Student Starter Pack">
+                <div class="card-body">
+                    <div class="card-title">Student Starter Pack</div>
+                    <div class="desc">Bed, mattress, study table & chair, wardrobe</div>
+                    <div class="price">₹2,500 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <!-- card 2 -->
+            <div class="card" data-product="1BHK Essential Pack" data-price="₹5,500 / month">
+                <img class="card-img" src="https://i.pinimg.com/originals/a9/3b/3e/a93b3e364a5f3c7b0bcb868fe294a043.jpg"
+                    alt="1BHK Essential Pack">
+                <div class="card-body">
+                    <div class="card-title">1BHK Essential Pack</div>
+                    <div class="desc">Double bed, sofa, dining set, wardrobe</div>
+                    <div class="price">₹5,500 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <!-- card 3 -->
+            <div class="card" data-product="2BHK Family Pack" data-price="₹9,500 / month">
+                <img class="card-img"
+                    src="https://thumbs.dreamstime.com/b/luxurious-interior-living-room-contemporary-style-tv-unit-sofa-armchairs-coffee-table-dining-table-kitchen-d-132947352.jpg"
+                    alt="2BHK Family Pack">
+                <div class="card-body">
+                    <div class="card-title">2BHK Family Pack</div>
+                    <div class="desc">2 beds, sofa set, dining, wardrobes, TV unit</div>
+                    <div class="price">₹9,500 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <!-- card 4 -->
+            <div class="card" data-product="3BHK Premium Pack" data-price="₹14,000 / month">
+                <img class="card-img"
+                    src="https://tse2.mm.bing.net/th/id/OIP.JsF_kUWMXkoBTPCk61SRwAHaFj?pid=Api&P=0&h=180"
+                    alt="3BHK Premium Pack">
+                <div class="card-body">
+                    <div class="card-title">3BHK Premium Pack</div>
+                    <div class="desc">Full home furniture for large families</div>
+                    <div class="price">₹14,000 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= BEDROOM SECTION ============= -->
+    <section class="section" id="Bedroom">
+        <h2>Bedroom Essentials</h2>
+
+        <div class="grid">
+            <div class="card" data-product="Single Bed + Mattress" data-price="₹899 / month">
+                <img class="card-img" src="https://m.media-amazon.com/images/I/81Uj+jHASiL._AC_SL1500_.jpg"
+                    alt="Single Bed + Mattress">
+                <div class="card-body">
+                    <div class="card-title">Single Bed + Mattress</div>
+                    <div class="desc">Perfect for students & bachelors</div>
+                    <div class="price">₹899 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <div class="card" data-product="Queen Bed + Mattress" data-price="₹1,299 / month">
+                <img class="card-img"
+                    src="https://ii1.pepperfry.com/media/catalog/product/y/u/494x544/yuudai-queen-size-bed-in-walnut-finish-yuudai-queen-size-bed-in-walnut-finish-g0nwfb.jpg"
+                    alt="Queen Bed + Mattress">
+                <div class="card-body">
+                    <div class="card-title">Queen Bed + Mattress</div>
+                    <div class="desc">Ideal for couples & 1BHK</div>
+                    <div class="price">₹1,299 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <div class="card" data-product="Wardrobe" data-price="₹499 / month">
+                <img class="card-img"
+                    src="https://images.woodenstreet.de/image/data/spacewood/kosmo-grace-3-door-wardrobe-exotic-teak-finish/1.jpg"
+                    alt="Wardrobe">
+                <div class="card-body">
+                    <div class="card-title">Wardrobe</div>
+                    <div class="desc">Spacious storage for clothes & accessories</div>
+                    <div class="price">₹499 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= LIVING SECTION ============= -->
+    <section class="section" id="Living">
+        <h2>Living Room Furniture</h2>
+
+        <div class="grid">
+            <div class="card" data-product="3-Seater Sofa" data-price="₹899 / month">
+                <img class="card-img"
+                    src="https://images.woodenstreet.de/image/data/fabric-sofa/adrick-3-seater-sofa/graphite-grey/1.jpg"
+                    alt="3-Seater Sofa">
+                <div class="card-body">
+                    <div class="card-title">3-Seater Sofa</div>
+                    <div class="desc">Comfortable premium fabric sofa</div>
+                    <div class="price">₹899 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <div class="card" data-product="TV Unit" data-price="₹499 / month">
+                <img class="card-img" src="https://www.gomodern.co.uk/images/product/GM-GINZ-03-1-large.jpg"
+                    alt="TV Unit">
+                <div class="card-body">
+                    <div class="card-title">TV Unit</div>
+                    <div class="desc">Modern design with shelves</div>
+                    <div class="price">₹499 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <div class="card" data-product="Center Table" data-price="₹299 / month">
+                <img class="card-img"
+                    src="https://images.woodenstreet.de/image/data/coffee-table/elevate-sheesham-wood-glass-top-coffee-table-with-storage-walnut-finish/walnut-finish/1.jpg"
+                    alt="Center Table">
+                <div class="card-body">
+                    <div class="card-title">Center Table</div>
+                    <div class="desc">Perfect addition to any living room</div>
+                    <div class="price">₹299 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ============= DINING SECTION ============= -->
+    <section class="section" id="dining">
+        <h2>Dining Furniture</h2>
+
+        <div class="grid">
+            <div class="card" data-product="4-Seater Dining Set" data-price="₹799 / month">
+                <img class="card-img"
+                    src="https://www.cielo.co.za/100558-home_default/montenera-square-4-seater-dining-set-12m.jpg"
+                    alt="4-Seater Dining Set">
+                <div class="card-body">
+                    <div class="card-title">4-Seater Dining Set</div>
+                    <div class="desc">Wooden dining set with cushioned chairs</div>
+                    <div class="price">₹799 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+            <div class="grid">
+                <div class="card" data-product="4-Seater Dining Set" data-price="₹799 / month">
+                    <img class="card-img"
+                        src="https://cdn.shopify.com/s/files/1/0104/4696/2724/collections/AMARILLO__89989.1563804995.1280.1280.jpg?v=1606324659"
+                        alt="4-Seater Dining Set">
+                    <div class="card-body">
+                        <div class="card-title">6-Seater Dining Set</div>
+                        <div class="desc">Wooden dining set with cushioned chairs</div>
+                        <div class="price">₹899 / month</div>
+                        <button class="btn rent-btn">Rent Now</button>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+
+    </section>
+
+    <!-- ============= OFFICE SECTION ============= -->
+    <section class="section" id="office">
+        <h2>Office Furniture</h2>
+
+        <div class="grid">
+            <div class="card" data-product="Ergonomic Chair" data-price="₹599 / month">
+                <img class="card-img"
+                    src="https://encrypted-tbn2.gstatic.com/shopping?q=tbn:ANd9GcQZBS4otezzGFnuPKEJbhglX5fEsnReidmeo59WbgE9D23v-3Blqb7hN_zT8G_D858vzB28SGz-99iOLuBXax6IfWYqc1S8cymUWT2E0HS0PHU1-OFSfKk&usqp=CAc"
+                    alt="Ergonomic Chair">
+                <div class="card-body">
+                    <div class="card-title">Ergonomic Chair</div>
+                    <div class="desc">Mesh back support, adjustable height</div>
+                    <div class="price">₹599 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+            <div class="card" data-product="Office Desk" data-price="₹499 / month">
+                <img class="card-img"
+                    src="data:image/jpeg;base64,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"
+                    alt="Office Desk">
+                <div class="card-body">
+                    <div class="card-title">Office Desk </div>
+                    <div class="desc">Spacious top with cable organizer</div>
+                    <div class="price">₹499 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+            <div class="card" data-product="Office Desk" data-price="₹499 / month">
+                <img class="card-img" src="https://i.pinimg.com/originals/fe/b2/0d/feb20d88fcb0f85005dbb8295e9f4af5.jpg"
+                    alt="Office Desk">
+                <div class="card-body">
+                    <div class="card-title">storage Desk</div>
+                    <div class="desc">Spacious storage Desk</div>
+                    <div class="price">₹499 / month</div>
+                    <button class="btn rent-btn">Rent Now</button>
+                </div>
+            </div>
+
+        </div>
+    </section>
+
+
+
+
+
+
+
+    <!-- FOOTER INCLUDE -->
+    <div include-html="footer.html"></div>
+    <script src="script.js"></script>
+
+    <!-- ========== SCRIPTS ========== -->
+    <script>
+        // WhatsApp phone number (without + or spaces). Replace with your own.
+        const whatsappNumber = "919876543210"; // example: +91 98765 43210 => 919876543210
+
+        // On Rent Now click, open WhatsApp with pre-filled message
+        document.querySelectorAll('.rent-btn').forEach(btn => {
+            btn.addEventListener('click', (e) => {
+                const card = e.currentTarget.closest('.card');
+                if (!card) return;
+
+                const productName = card.dataset.product || "";
+                const price = card.dataset.price || "";
+
+                // Build message
+                const message = `Hi, I'm interested in renting: ${productName} (${price}). Please help.`;
+
+                // URL encode
+                const encodedMsg = encodeURIComponent(message);
+
+                // Build wa.me link
+                const url = `https://wa.me/${whatsappNumber}?text=${encodedMsg}`;
+
+                // Open WhatsApp
+                window.open(url, '_blank');
+            });
+        });
+    </script>
+</body>
+
+</html>
